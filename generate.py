@@ -18,6 +18,16 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "cards"
 CFG = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
 T = dict(CFG["theme"])
+# Accept colours written without "#" (e.g. "DE0C78"); stop early on anything that isn't a hex colour.
+for _k, _v in list(T.items()):
+    if _k == "comment" or not isinstance(_v, str) or _v == "auto":
+        continue
+    _h = _v.strip().lstrip("#")
+    if len(_h) not in (3, 6) or any(ch not in "0123456789abcdefABCDEF" for ch in _h):
+        raise SystemExit(f'theme.{_k}: "{_v}" is not a hex colour like "#DE0C78"')
+    if len(_h) == 3:
+        _h = "".join(ch * 2 for ch in _h)
+    T[_k] = "#" + _h.upper()
 
 
 def _rgb(h):
