@@ -17,7 +17,30 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 OUT = ROOT / "cards"
 CFG = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
-T = CFG["theme"]
+T = dict(CFG["theme"])
+
+
+def _rgb(h):
+    h = h.lstrip("#")
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def _mix(a, b, t):
+    a, b = _rgb(a), _rgb(b)
+    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
+
+
+def _lum(h):
+    c = [v / 255 for v in _rgb(h)]
+    c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+# Derived colours: set "auto" (or delete the key) in profile.json to compute from "accent".
+if T.get("heat", "auto") == "auto":
+    T["heat"] = [T["card2"]] + [_mix(T["card2"], T["accent"], t) for t in (0.3, 0.5, 0.75, 1.0)]
+if T.get("accent_ink", "auto") == "auto":
+    T["accent_ink"] = T["bg"] if _lum(T["accent"]) > 0.35 else "#FFFFFF"
 
 FONTS = {
     "head": ("Space Grotesk", 700, "space-grotesk-latin-700-normal.woff2"),
