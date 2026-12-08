@@ -1,0 +1,175 @@
+{
+  "name": "Alex",
+  "handle": "Praprin",
+  "headline": "I build custom apps & websites.",
+  "subline": "For those who don't know what they want!",
+  "tags": [
+    "telegram bots",
+    "mini apps",
+    "web apps & sites",
+    "idea → prod, solo"
+  ],
+  "location": "Novi Sad, Serbia",
+  "contacts": [
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "value": "@rawbeardedpirate",
+      "url": "https://t.me/rawbeardedpirate",
+      "primary": true
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "value": "apraprin@gmail.com",
+      "url": "mailto:apraprin@gmail.com"
+    }
+  ],
+  "products": [
+    {
+      "id": "sportiq",
+      "name": "SPORTIQ",
+      "status": "live",
+      "kind": "Telegram Mini App",
+      "pitch": "Booking, schedules and subscriptions for fitness trainers and their students.",
+      "bullets": [
+        "trainer / student / admin roles",
+        "admin panel + REST API",
+        "PostgreSQL"
+      ],
+      "stack": [
+        "React",
+        "Vite",
+        "FastAPI",
+        "aiogram",
+        "PostgreSQL"
+      ],
+      "url": "https://t.me/sportiquebot/sportiqapp",
+      "cta": "open in Telegram"
+    },
+    {
+      "id": "zelenazebra",
+      "name": "Zelena Zebra",
+      "status": "live",
+      "kind": "Website",
+      "pitch": "Client website, designed and built end to end.",
+      "bullets": [
+        "design + build",
+        "responsive",
+        "deployed"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JS"
+      ],
+      "url": "https://zelenazebra.work",
+      "cta": "zelenazebra.work"
+    },
+    {
+      "id": "swipeswap",
+      "name": "SwipeSwap",
+      "status": "building",
+      "kind": "Telegram Mini App",
+      "pitch": "Swipe-to-swap app for things you don't need. Match item to item, no prices.",
+      "bullets": [
+        "item-to-item matching",
+        "in-app chat with offer cards",
+        "weekly curated drops"
+      ],
+      "stack": [
+        "React",
+        "react-tinder-card",
+        "Telegram WebApp"
+      ],
+      "url": "",
+      "cta": "in development"
+    },
+    {
+      "id": "personalos",
+      "name": "Personal OS",
+      "status": "private",
+      "kind": "Telegram bot + MCP",
+      "pitch": "My own OS in Telegram: tasks, inbox, money, people. Claude plugs in via MCP.",
+      "bullets": [
+        "tasks & inbox",
+        "budget tracking",
+        "AI agent access via MCP"
+      ],
+      "stack": [
+        "Python",
+        "Telegram Bot API",
+        "MCP"
+      ],
+      "url": "",
+      "cta": "open source soon"
+    }
+  ],
+  "now": {
+    "project": "SwipeSwap",
+    "lines": [
+      "building SwipeSwap: swipe matching + in-app chat",
+      "taking freelance projects: bots, mini apps, sites",
+      "polishing Personal OS for an open-source release"
+    ]
+  },
+  "stack": {
+    "Frontend": [
+      "React",
+      "Vite",
+      "TypeScript",
+      "HTML/CSS"
+    ],
+    "Backend": [
+      "Python",
+      "FastAPI",
+      "aiogram",
+      "PostgreSQL"
+    ],
+    "Platforms": [
+      "Telegram Mini Apps",
+      "Telegram Bots",
+      "Railway",
+      "Vercel"
+    ],
+    "Workflow": [
+      "Claude Code",
+      "Git",
+      "Postman",
+      "DevTools"
+    ]
+  },
+  "build_log": {
+    "comment": "Repos are private. Only these display names are shown publicly; any repo not listed here is counted as 'other private work'. Commit messages are never published.",
+    "repos": {
+      "Praprin/sportiq-backend": "SPORTIQ",
+      "Praprin/sportiq-frontend": "SPORTIQ",
+      "Praprin/sportiq-admin": "SPORTIQ",
+      "Praprin/zelenazebra": "Zelena Zebra",
+      "Praprin/swipeswap": "SwipeSwap",
+      "Praprin/personal-os": "Personal OS"
+    }
+  },
+  "theme": {
+    "comment": "Placeholder palette. Swap these to match the SPORTIQ dashboard.",
+    "bg": "#0A0D14",
+    "card": "#111622",
+    "card2": "#161C2B",
+    "border": "#222A3B",
+    "text": "#E8ECF4",
+    "muted": "#8A93A6",
+    "faint": "#4A5368",
+    "accent": "#9BFF5C",
+    "accent_ink": "#0A0D14",
+    "live": "#3DDC84",
+    "building": "#FFB547",
+    "private": "#8A93A6",
+    "heat": [
+      "#161C2B",
+      "#25402A",
+      "#3F7A33",
+      "#6CC23F",
+      "#9BFF5C"
+    ]
+  }
+}
