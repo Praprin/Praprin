@@ -165,5 +165,23 @@
     "building": "#FFB547",
     "private": "#8A93A6",
     "heat": "auto"
+  },
+  "process": {
+    "label": "Websites & apps builder",
+    "since": "",
+    "title": "Solo developer and product owner",
+    "text": "I come up with my own product ideas, or help you build what you already have,\nwithin an optimal budget, architecture and timeline.",
+    "lead": "Don't know how it should look or what it could be? Here's how we figure it out together:",
+    "steps": [
+      {"name": "Meet", "sub": "coffee or a call: your idea"},
+      {"name": "References", "sub": "what you like and hate"},
+      {"name": "Explain", "sub": "how it will work and why"},
+      {"name": "Prototype", "sub": "a draft we try together"},
+      {"name": "Build", "sub": "tested, shown to you weekly"},
+      {"name": "Launch", "sub": "release, then we talk again"}
+    ],
+    "loop": "↺ after launch we meet again, and the next round starts",
+    "cta": "t.me/rawbeardedpirate",
+    "seconds_per_step": 1.4
   }
 }
