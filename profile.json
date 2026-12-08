@@ -142,12 +142,12 @@
   "build_log": {
     "comment": "Repos are private. Only these display names are shown publicly; any repo not listed here is counted as 'other private work'. Commit messages are never published.",
     "repos": {
-      "Praprin/sportiq-backend": "SPORTIQ",
-      "Praprin/sportiq-frontend": "SPORTIQ",
-      "Praprin/sportiq-admin": "SPORTIQ",
-      "Praprin/zelenazebra": "Zelena Zebra",
-      "Praprin/swipeswap": "SwipeSwap",
-      "Praprin/personal-os": "Personal OS"
+      "Praprin/sportiq-backend": "sportiq-backend-railway",
+      "Praprin/sportiq-frontend": "sportiq-frontend-vercel",
+      "Praprin/sportiq-admin": "sportiq-admin-dashboard",
+      "Praprin/zelenazebra": "zelena-zebra-website",
+      "Praprin/swipeswap": "swipeswap",
+      "Praprin/personal-os": "personal-os"
     }
   },
   "theme": {
