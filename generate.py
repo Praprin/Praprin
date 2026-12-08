@@ -124,6 +124,7 @@ QUERY = """
 query($from: DateTime!, $to: DateTime!, $wfrom: DateTime!) {
   viewer {
     login
+    createdAt
     year: contributionsCollection(from: $from, to: $to) {
       contributionCalendar { totalContributions
         weeks { contributionDays { date contributionCount } } }
@@ -161,7 +162,8 @@ def fetch(token):
             days[dt.date.fromisoformat(d["date"])] = d["contributionCount"]
     week = {r["repository"]["nameWithOwner"]: r["contributions"]["totalCount"]
             for r in v["week"]["commitContributionsByRepository"]}
-    return days, week, False
+    since = dt.datetime.fromisoformat(v["createdAt"].replace("Z", "+00:00")).date()
+    return days, week, since, False
 
 
 def demo():
@@ -174,7 +176,7 @@ def demo():
         days[d] = 0 if rnd.random() < 0.25 else int(rnd.expovariate(1 / (40 * ramp)))
     week = {"Praprin/swipeswap": 64, "Praprin/sportiq-backend": 18,
             "Praprin/personal-os": 9, "Praprin/secret-thing": 4}
-    return days, week, True
+    return days, week, dt.date(2024, 3, 1), True
 
 
 def stats(days):
@@ -472,6 +474,59 @@ def card_now(week):
     write("now.svg", svg(W, y + 30, "".join(body)))
 
 
+def card_process(since):
+    pc = CFG.get("process")
+    if not pc:
+        print("  (no 'process' block in profile.json, skipping process.svg)")
+        return
+    steps = pc["steps"]
+    n = len(steps)
+    hold = float(pc.get("seconds_per_step", 1.4))
+    total = hold * n
+    since_txt = pc.get("since") or since.strftime("%b %Y")
+    a = T["accent"]
+
+    body = [f'<text x="36" y="56" class="m" font-size="13" style="fill:{a};font-weight:700">'
+            f'{e(pc["label"].upper())} · SINCE {e(since_txt.upper())}</text>',
+            f'<text x="36" y="104" class="h" font-size="38">{e(pc["title"])}</text>']
+    y = 140
+    lines = [ln for para in pc["text"].split("\n") for ln in wrap(para, 92)]
+    for line in lines:
+        body.append(f'<text x="36" y="{y}" class="b" font-size="16">{e(line)}</text>')
+        y += 24
+    y += 14
+    body.append(f'<text x="36" y="{y}" class="m" font-size="12">{e(pc["lead"])}</text>')
+    y += 18
+
+    gap, th = 12, 104
+    tw = (W - 72 - gap * (n - 1)) / n
+    on = 100 / n  # % of the cycle each step stays lit
+    css = (f"@keyframes hl{{0%{{opacity:1}}{on:.3f}%{{opacity:1}}{on + .001:.3f}%{{opacity:.35}}"
+           f"{2 * on:.3f}%{{opacity:.35}}{2 * on + .001:.3f}%{{opacity:0}}100%{{opacity:0}}}}"
+           f".st{{opacity:0;animation:hl {total}s step-end infinite}}"
+           )
+    for i, st in enumerate(steps):
+        x = 36 + i * (tw + gap)
+        delay = i * hold - total  # negative: every step is already in phase at t=0
+        body.append(
+            f'<rect x="{x:.1f}" y="{y}" width="{tw:.1f}" height="{th}" rx="12" '
+            f'fill="{T["card2"]}" stroke="{T["border"]}"/>'
+            f'<rect class="st" style="animation-delay:{delay:.2f}s" x="{x + .75:.1f}" y="{y + .75}" '
+            f'width="{tw - 1.5:.1f}" height="{th - 1.5}" rx="11.5" fill="none" stroke="{a}" stroke-width="1.5"/>'
+            f'<text x="{x + 14:.1f}" y="{y + 24}" class="m" font-size="11" style="fill:{T["faint"]}">{i + 1:02d}</text>'
+            f'<text x="{x + 14:.1f}" y="{y + 48}" class="bb" font-size="15">{e(st["name"])}</text>')
+        for j, line in enumerate(wrap(st["sub"], int((tw - 28) / 6.3))[:2]):
+            body.append(f'<text x="{x + 14:.1f}" y="{y + 72 + j * 16}" class="m" font-size="10.5">{e(line)}</text>')
+    ly = y + th + 30
+    if pc.get("loop"):
+        body.append(f'<text x="36" y="{ly}" class="m" font-size="12">{e(pc["loop"])}</text>')
+    yb = ly + 36
+    if pc.get("cta"):
+        body.append(f'<text x="{W - 36}" y="{yb}" text-anchor="end" class="m" font-size="13" '
+                    f'style="fill:{a};font-weight:700">{e(pc["cta"])} →</text>')
+    write("process.svg", svg(W, yb + 28, "".join(body), fonts=("head", "body", "bold", "mono"), extra_css=css))
+
+
 def card_stack():
     groups = CFG["stack"]
     body = [f'<text x="36" y="56" class="h" font-size="24">Stack</text>']
@@ -492,7 +547,7 @@ def card_stack():
 
 def main():
     token = os.environ.get("PROFILE_TOKEN")
-    days, week, is_demo = fetch(token) if token else demo()
+    days, week, since, is_demo = fetch(token) if token else demo()
     s = stats(days)
     updated = dt.date.today().strftime("%-d %b %Y")
     print("demo data" if is_demo else "live data", "->", OUT)
@@ -505,6 +560,7 @@ def main():
     for p in CFG["products"]:
         card_product(p)
     card_now(week)
+    card_process(since)
     card_stack()
 
 
