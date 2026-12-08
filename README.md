@@ -7,6 +7,8 @@
 
 <img src="cards/stats.svg" width="100%" alt="GitHub contribution stats">
 
+<a href="https://t.me/rawbeardedpirate"><img src="cards/process.svg" width="100%" alt="How I build: meet, references, explain, prototype, build, launch"></a>
+
 <a href="https://t.me/sportiquebot/sportiqapp"><img src="cards/product-sportiq.svg" width="49%" alt="SPORTIQ, Telegram Mini App, live"></a>
 <a href="https://zelenazebra.work"><img src="cards/product-zelenazebra.svg" width="49%" alt="Zelena Zebra website, live"></a>
 <img src="cards/product-swipeswap.svg" width="49%" alt="SwipeSwap, in development">
