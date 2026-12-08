@@ -159,17 +159,11 @@
     "text": "#E8ECF4",
     "muted": "#8A93A6",
     "faint": "#4A5368",
-    "accent": "#9BFF5C",
-    "accent_ink": "#0A0D14",
+    "accent": "#85CED1",
+    "accent_ink": "auto",
     "live": "#3DDC84",
     "building": "#FFB547",
     "private": "#8A93A6",
-    "heat": [
-      "#161C2B",
-      "#25402A",
-      "#3F7A33",
-      "#6CC23F",
-      "#9BFF5C"
-    ]
+    "heat": "auto"
   }
 }
